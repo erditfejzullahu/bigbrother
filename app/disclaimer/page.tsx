@@ -6,7 +6,7 @@ import { X, AlertTriangle, Shield, ExternalLink, FileText, Languages } from "luc
 
 export default function DisclaimerPage() {
     const [accepted, setAccepted] = useState(false);
-    const [language, setLanguage] = useState<"en" | "sq">("sq"); // Default to Albanian
+    const [language, setLanguage] = useState<"en" | "sq">("en"); // Default to Albanian
     const router = useRouter();
 
     const handleAccept = () => {
