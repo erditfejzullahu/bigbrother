@@ -28,7 +28,8 @@ export default function Home() {
               title="Access guide if site is blocked"
             >
               <span className="hidden sm:inline">🔒</span>
-              <span>Site Blocked?</span>
+              <span className="max-[405px]:hidden">Site Blocked?</span>
+              <span className="hidden max-[405px]:inline">🔒?</span>
             </Link>
             <DonateButton className="text-xs sm:text-sm" />
             <div className="text-xs sm:text-sm text-zinc-400 hidden xs:block">
