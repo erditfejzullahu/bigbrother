@@ -7,7 +7,7 @@ import { initializeCronJobs } from "./lib/cron-jobs";
 
 const dev = process.env.NODE_ENV !== "production";
 const hostname = "localhost";
-const port = 3000;
+const port = 4007;
 
 const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
