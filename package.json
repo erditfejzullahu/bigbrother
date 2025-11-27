@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "tsx server.ts",
+    "dev": "next dev -p 4007",
     "build": "next build",
-    "start": "NODE_ENV=production ./transcode-streams.sh & tsx server.ts",
+    "start": "NODE_ENV=production ./transcode-streams.sh & next start -p 4007",
     "lint": "eslint"
   },
   "prisma": {
