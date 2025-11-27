@@ -3,8 +3,8 @@ import { generateStreamToken } from "@/lib/stream-token";
 
 // Allowed domains for stream access
 const ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://localhost:3001",
+    "http://localhost:4007",
+    "http://localhost:4006",
     process.env.NEXT_PUBLIC_DOMAIN || "",
     // Add your production domain here
     // "https://yourdomain.com",
@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
 
     // Generate a unique, time-limited token for the playlist
     const token = generateStreamToken(channel, "playlist.m3u8");
-    
+
     // Return the secure proxy URL instead of direct path
     const secureUrl = `/api/stream/proxy?token=${token}`;
 

@@ -5,8 +5,8 @@ import { join } from "path";
 
 // Allowed domains for stream access
 const ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://localhost:3001",
+    "http://localhost:4007",
+    "http://localhost:4006",
     process.env.NEXT_PUBLIC_DOMAIN || "",
 ].filter(Boolean);
 
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
 
     // Verify the token
     const payload = verifyStreamToken(token);
-    
+
     if (!payload) {
         return NextResponse.json(
             { error: "Invalid or expired token" },
@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
         let contentType = "application/octet-stream";
         if (payload.file.endsWith(".m3u8")) {
             contentType = "application/vnd.apple.mpegurl";
-            
+
             // Rewrite playlist URLs to use tokenized proxy
             const playlistContent = fileContent.toString('utf-8');
             const lines = playlistContent.split('\n');
@@ -83,7 +83,7 @@ export async function GET(request: NextRequest) {
                 }
                 return line;
             });
-            
+
             fileContent = Buffer.from(rewrittenLines.join('\n'), 'utf-8');
         } else if (payload.file.endsWith(".ts")) {
             contentType = "video/mp2t";
