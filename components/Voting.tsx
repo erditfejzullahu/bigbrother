@@ -44,8 +44,8 @@ type PaginationMeta = {
 
 const VOTE_TYPES = [
     { type: "LIKE", icon: ThumbsUp, label: "Like", color: "text-blue-500", hoverColor: "hover:bg-blue-500/20" },
-    { type: "FLOWER", icon: Flower2, label: "Lule", color: "text-pink-500", hoverColor: "hover:bg-pink-500/20" },
-    { type: "HEART", icon: Heart, label: "Zemër", color: "text-red-500", hoverColor: "hover:bg-red-500/20" },
+    { type: "FLOWER", icon: Flower2, label: "Flower", color: "text-pink-500", hoverColor: "hover:bg-pink-500/20" },
+    { type: "HEART", icon: Heart, label: "Heart", color: "text-red-500", hoverColor: "hover:bg-red-500/20" },
     { type: "DISLIKE", icon: ThumbsDown, label: "Dislike", color: "text-zinc-500", hoverColor: "hover:bg-zinc-700/20" },
 ] as const;
 
@@ -79,7 +79,7 @@ export default function Voting() {
 
     const handleVote = useCallback(async (participantId: string, voteType: string) => {
         if (!session.data?.user) {
-            showAlert("Ju lutem hyni për të votuar");
+            showAlert("Please sign in to vote");
             return;
         }
 
@@ -96,13 +96,13 @@ export default function Voting() {
             const data = await res.json();
 
             if (!res.ok) {
-                showAlert(data.error || "Votimi dështoi");
+                showAlert(data.error || "Vote failed");
             } else {
                 await fetchParticipants();
             }
         } catch (e) {
             console.error("Vote error:", e);
-            showAlert("Ndodhi një gabim gjatë votimit");
+            showAlert("An error occurred while voting");
         } finally {
             setLoading(false);
         }
@@ -146,13 +146,13 @@ export default function Voting() {
 
         // Validate file type
         if (!file.type.startsWith("image/")) {
-            showAlert("Ju lutem ngarkoni vetëm imazhe");
+            showAlert("Please upload images only");
             return;
         }
 
         // Validate file size (5MB)
         if (file.size > 5 * 1024 * 1024) {
-            showAlert("Imazhi nuk mund të jetë më i madh se 5MB");
+            showAlert("Image cannot be larger than 5MB");
             return;
         }
 
@@ -177,7 +177,7 @@ export default function Voting() {
             setCommentImage({ ...commentImage, [participantId]: data.url });
         } catch (e) {
             console.error("Upload error:", e);
-            showAlert("Ngarkimi i imazhit dështoi");
+            showAlert("Image upload failed");
         } finally {
             const newUploading = new Set(uploadingImage);
             newUploading.delete(participantId);
@@ -187,7 +187,7 @@ export default function Voting() {
 
     const handleCommentSubmit = useCallback(async (participantId: string) => {
         if (!session.data?.user) {
-            showAlert("Ju lutem hyni për të komentuar");
+            showAlert("Please sign in to comment");
             return;
         }
 
@@ -208,7 +208,7 @@ export default function Voting() {
             const data = await res.json();
 
             if (!res.ok) {
-                showAlert(data.error || "Komentimi dështoi");
+                showAlert(data.error || "Comment failed");
             } else {
                 // Add new comment to the list
                 setComments({
@@ -221,7 +221,7 @@ export default function Voting() {
             }
         } catch (e) {
             console.error("Comment error:", e);
-            showAlert("Ndodhi një gabim gjatë komentimit");
+            showAlert("An error occurred while commenting");
         }
     }, [session.data?.user, newComment, comments, commentImage]);
 
@@ -243,9 +243,9 @@ export default function Voting() {
 
     return (
         <div className="p-3 sm:p-6 bg-zinc-950">
-            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-2">Voto Banoret</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-zinc-100 mb-2">Vote for Contestants</h2>
             <p className="text-xs sm:text-sm text-zinc-400 mb-4 sm:mb-6">
-                Tregoni mbështetjen tuaj ndaj banorëve tuaj të preferuar! Mund të votoni një herë çdo 10 minuta
+                Show your support for your favorite contestants! You can vote once every 10 minutes
             </p>
 
             {/* Search Bar */}
@@ -254,7 +254,7 @@ export default function Voting() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Kërko banorët..."
+                    placeholder="Search contestants..."
                     className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 pl-10 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-blue-600 transition-colors"
                 />
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500">
@@ -268,7 +268,7 @@ export default function Voting() {
             {filteredParticipants.length === 0 ? (
                 <div className="text-center py-12">
                     <p className="text-zinc-500">
-                        {searchQuery ? "Nuk u gjet asnjë banor me këtë emër" : "Nuk ka banorë aktualisht"}
+                        {searchQuery ? "No contestants found with this name" : "No contestants available"}
                     </p>
                 </div>
             ) : (
@@ -289,7 +289,7 @@ export default function Voting() {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <h3 className="text-base sm:text-lg font-semibold text-zinc-100 truncate">{participant.name}</h3>
-                                        <p className="text-xs sm:text-sm text-zinc-400">{participant.votes.total} vota totale</p>
+                                        <p className="text-xs sm:text-sm text-zinc-400">{participant.votes.total} total votes</p>
                                     </div>
                                 </div>
 
@@ -318,7 +318,7 @@ export default function Voting() {
                                 >
                                     <div className="flex items-center gap-1.5 sm:gap-2">
                                         <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                                        <span className="text-xs sm:text-sm">Komente</span>
+                                        <span className="text-xs sm:text-sm">Comments</span>
                                         {comments[participant.id] && (
                                             <span className="text-[10px] sm:text-xs text-zinc-500">({comments[participant.id].length})</span>
                                         )}
@@ -360,7 +360,7 @@ export default function Voting() {
                                                         value={newComment[participant.id] || ""}
                                                         onChange={(e) => setNewComment({ ...newComment, [participant.id]: e.target.value })}
                                                         onKeyPress={(e) => e.key === "Enter" && handleCommentSubmit(participant.id)}
-                                                        placeholder="Shkruani një koment..."
+                                                        placeholder="Write a comment..."
                                                         maxLength={500}
                                                         className="w-full px-2.5 sm:px-3 py-1.5 sm:py-2 pr-16 sm:pr-20 bg-zinc-800 border border-zinc-700 rounded-lg text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
                                                     />
@@ -418,7 +418,7 @@ export default function Voting() {
 
                                     {/* Comments List */}
                                     {loadingComments.has(participant.id) ? (
-                                        <div className="text-center py-4 text-zinc-500 text-sm">Duke ngarkuar komente...</div>
+                                        <div className="text-center py-4 text-zinc-500 text-sm">Loading comments...</div>
                                     ) : comments[participant.id]?.length > 0 ? (
                                         <>
                                             <div className="space-y-3">
@@ -468,25 +468,25 @@ export default function Voting() {
                                                         disabled={!commentsPagination[participant.id] || commentsPage[participant.id] === 1 || loadingComments.has(participant.id)}
                                                         className="px-3 py-1.5 text-sm bg-zinc-800 hover:bg-zinc-700 disabled:bg-zinc-800/50 disabled:cursor-not-allowed rounded transition-colors"
                                                     >
-                                                        ← Më parë
+                                                        ← Previous
                                                     </button>
                                                     <span className="text-xs text-zinc-500">
-                                                        Faqja {commentsPage[participant.id] || 1} nga {commentsPagination[participant.id].totalPages}
-                                                        {" "}({commentsPagination[participant.id].totalCount} komente)
+                                                        Page {commentsPage[participant.id] || 1} of {commentsPagination[participant.id].totalPages}
+                                                        {" "}({commentsPagination[participant.id].totalCount} comments)
                                                     </span>
                                                     <button
                                                         onClick={() => fetchComments(participant.id, (commentsPage[participant.id] || 1) + 1)}
                                                         disabled={!commentsPagination[participant.id]?.hasMore || loadingComments.has(participant.id)}
                                                         className="px-3 py-1.5 text-sm bg-zinc-800 hover:bg-zinc-700 disabled:bg-zinc-800/50 disabled:cursor-not-allowed rounded transition-colors"
                                                     >
-                                                        Më vonë →
+                                                        Next →
                                                     </button>
                                                 </div>
                                             )}
                                         </>
                                     ) : (
                                         <div className="text-center py-4 text-zinc-500 text-sm">
-                                            {session.data?.user ? "Bëhuni i pari që komenton!" : "Hyni për të komentuar"}
+                                            {session.data?.user ? "Be the first to comment!" : "Sign in to comment"}
                                         </div>
                                     )}
                                 </div>
@@ -500,7 +500,7 @@ export default function Voting() {
             <div className="mt-8 pt-6 border-t border-zinc-800">
                 <div className="flex flex-col items-center gap-3 text-center">
                     <p className="text-sm text-zinc-400">
-                        Ju pëlqen platforma? Mbështetni zhvillimin!
+                        Like the platform? Support development!
                     </p>
                     <DonateButton />
                 </div>

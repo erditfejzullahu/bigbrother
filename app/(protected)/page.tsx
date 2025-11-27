@@ -4,6 +4,12 @@ import Voting from "@/components/Voting";
 import DonateButton from "@/components/DonateButton";
 import { getDayOfSeason } from "@/lib/utils";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Live Stream - Big Brother VIP Kosova & Albania",
+  description: "Watch Big Brother VIP live 24/7. Vote for your favorite contestants and join the chat.",
+};
 
 export default function Home() {
   return (
@@ -19,14 +25,14 @@ export default function Home() {
             <Link
               href="/warp"
               className="px-2 py-1 sm:px-3 sm:py-1.5 bg-amber-600 hover:bg-amber-700 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap flex items-center gap-1"
-              title="Udhëzime për hyrje në rast bllokimi"
+              title="Access guide if site is blocked"
             >
               <span className="hidden sm:inline">🔒</span>
-              <span>Faqja e bllokuar?</span>
+              <span>Site Blocked?</span>
             </Link>
             <DonateButton className="text-xs sm:text-sm" />
             <div className="text-xs sm:text-sm text-zinc-400 hidden xs:block">
-              Dita {getDayOfSeason()}
+              Day {getDayOfSeason()}
             </div>
           </div>
         </header>

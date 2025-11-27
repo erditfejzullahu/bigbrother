@@ -7,11 +7,11 @@ import { authClient } from "@/lib/auth-client";
 
 
 const passwordRequirements = [
-    { label: "Të paktën 8 karaktere", test: (p: string) => p.length >= 8 },
-    { label: "Një shkronjë e madhe", test: (p: string) => /[A-Z]/.test(p) },
-    { label: "Një shkronjë e vogël", test: (p: string) => /[a-z]/.test(p) },
-    { label: "Një numër", test: (p: string) => /[0-9]/.test(p) },
-    { label: "Një karakter special", test: (p: string) => /[^A-Za-z0-9]/.test(p) },
+    { label: "At least 8 characters", test: (p: string) => p.length >= 8 },
+    { label: "One uppercase letter", test: (p: string) => /[A-Z]/.test(p) },
+    { label: "One lowercase letter", test: (p: string) => /[a-z]/.test(p) },
+    { label: "One number", test: (p: string) => /[0-9]/.test(p) },
+    { label: "One special character", test: (p: string) => /[^A-Za-z0-9]/.test(p) },
 ];
 
 export default function SignIn() {
@@ -62,7 +62,7 @@ export default function SignIn() {
                 });
             } else {
                 if (!isPasswordValid) {
-                    setError("Fjalëkalimi nuk i plotëson kërkesat.");
+                    setError("Password does not meet requirements.");
                     setLoading(false);
                     return;
                 }
@@ -70,7 +70,7 @@ export default function SignIn() {
                     email,
                     password,
                     name,
-                    username, // Assuming better-auth supports this extra field or we need to pass it in data
+                    username,
                 } as any, {
                     onSuccess: () => {
                         router.push("/");
@@ -81,7 +81,7 @@ export default function SignIn() {
                 });
             }
         } catch (err: any) {
-            setError(err.message || "Ndodhi një gabim.");
+            setError(err.message || "An error occurred.");
         } finally {
             setLoading(false);
         }
@@ -92,12 +92,12 @@ export default function SignIn() {
             <div className="w-full max-w-md bg-zinc-900 p-8 rounded-xl border border-zinc-800 shadow-xl">
                 <div className="text-center mb-8">
                     <h1 className="text-2xl font-bold mb-2">
-                        {isLogin ? "Mirësevini përsëri" : "Krijo llogari"}
+                        {isLogin ? "Welcome Back" : "Create Account"}
                     </h1>
                     <p className="text-zinc-400 text-sm">
                         {isLogin
-                            ? "Hyni për të vazhduar te BigBrother (Kycje për të votuar dhe biseduar, nuk ka nevoje per verifikim)"
-                            : "Regjistrohuni për të votuar dhe biseduar (Nuk ka nevoje per verifikim)"}
+                            ? "Sign in to continue to BigBrother (Login to vote and chat, no verification needed)"
+                            : "Register to vote and chat (No verification needed)"}
                     </p>
                 </div>
 
@@ -112,7 +112,7 @@ export default function SignIn() {
                         <>
                             <div>
                                 <label className="block text-sm font-medium text-zinc-400 mb-1">
-                                    Emri
+                                    Name
                                 </label>
                                 <input
                                     type="text"
@@ -124,7 +124,7 @@ export default function SignIn() {
                             </div>
                             <div>
                                 <label className="block text-sm font-medium text-zinc-400 mb-1">
-                                    Përdoruesi (Username)
+                                    Username
                                 </label>
                                 <input
                                     type="text"
@@ -152,7 +152,7 @@ export default function SignIn() {
 
                     <div>
                         <label className="block text-sm font-medium text-zinc-400 mb-1">
-                            Fjalëkalimi
+                            Password
                         </label>
                         <div className="relative">
                             <input
@@ -174,7 +174,7 @@ export default function SignIn() {
 
                     {!isLogin && (
                         <div className="space-y-2 bg-zinc-800/50 p-3 rounded-lg border border-zinc-800">
-                            <p className="text-xs font-medium text-zinc-400 mb-2">Kërkesat e fjalëkalimit:</p>
+                            <p className="text-xs font-medium text-zinc-400 mb-2">Password requirements:</p>
                             {passwordRequirements.map((req, i) => (
                                 <div key={i} className="flex items-center gap-2 text-xs">
                                     {req.test(password) ? (
@@ -199,12 +199,12 @@ export default function SignIn() {
                         disabled={loading || (!isLogin && !isPasswordValid)}
                         className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                        {loading ? "Duke procesuar..." : isLogin ? "Hyni" : "Regjistrohu"}
+                        {loading ? "Processing..." : isLogin ? "Sign In" : "Sign Up"}
                     </button>
                 </form>
 
                 <div className="mt-6 text-center text-sm text-zinc-400">
-                    {isLogin ? "Nuk keni llogari?" : "Keni tashmë llogari?"}{" "}
+                    {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
                     <button
                         onClick={() => {
                             setIsLogin(!isLogin);
@@ -213,7 +213,7 @@ export default function SignIn() {
                         }}
                         className="text-blue-400 hover:underline font-medium"
                     >
-                        {isLogin ? "Regjistrohu" : "Hyni"}
+                        {isLogin ? "Sign Up" : "Sign In"}
                     </button>
                 </div>
             </div>
