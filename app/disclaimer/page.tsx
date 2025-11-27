@@ -124,72 +124,74 @@ export default function DisclaimerPage() {
     const t = content[language];
 
     return (
-        <div className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-4">
-            <div className="max-w-4xl w-full bg-zinc-900 rounded-lg border border-zinc-800 shadow-2xl">
+        <div className="min-h-screen max-h-screen h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center p-2 sm:p-4">
+            <div className="max-w-4xl w-full h-full sm:h-auto sm:max-h-screen bg-zinc-900 border border-zinc-800 shadow-2xl flex flex-col sm:rounded-lg">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-red-900/20 to-orange-900/20 border-b border-zinc-800 p-6">
-                    <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-3">
-                            <AlertTriangle className="w-8 h-8 text-red-500" />
-                            <h1 className="text-3xl font-bold">{t.title}</h1>
+                <div className="bg-gradient-to-r flex flex-col from-red-900/20 to-orange-900/20 border-b border-zinc-800 p-4 sm:p-6 flex-shrink-0">
+                    <div className="flex items-start sm:items-center justify-between mb-2 gap-2">
+                        <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+                            <AlertTriangle className="w-6 h-6 sm:w-8 sm:h-8 text-red-500 flex-shrink-0" />
+                            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold truncate">{t.title}</h1>
                         </div>
                         <button
                             onClick={() => setLanguage(language === "en" ? "sq" : "en")}
-                            className="flex items-center gap-2 px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors"
+                            className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors flex-shrink-0"
                         >
                             <Languages className="w-4 h-4" />
-                            <span className="text-sm font-medium">{language === "en" ? "Shqip" : "English"}</span>
+                            <span className="text-sm font-medium hidden xs:inline">
+                                {language === "en" ? "Shqip" : "English"}
+                            </span>
                         </button>
                     </div>
-                    <p className="text-zinc-400 text-sm">{t.subtitle}</p>
+                    <p className="text-zinc-400 text-xs sm:text-sm mt-1">{t.subtitle}</p>
                 </div>
 
                 {/* Content */}
-                <div className="p-6 space-y-6 max-h-[60vh] overflow-y-auto">
+                <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
                     {/* Important Notice */}
-                    <div className="bg-red-950/30 border border-red-900/50 rounded-lg p-4">
-                        <div className="flex items-start gap-3">
-                            <Shield className="w-6 h-6 text-red-400 flex-shrink-0 mt-1" />
-                            <div>
-                                <h2 className="text-xl font-bold text-red-400 mb-2">{t.importantNotice}</h2>
-                                <p className="text-zinc-300 leading-relaxed">{t.importantText}</p>
+                    <div className="bg-red-950/30 border border-red-900/50 rounded-lg p-3 sm:p-4">
+                        <div className="flex items-start gap-2 sm:gap-3">
+                            <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-red-400 flex-shrink-0 mt-0.5" />
+                            <div className="min-w-0 flex-1">
+                                <h2 className="text-lg sm:text-xl font-bold text-red-400 mb-1 sm:mb-2">{t.importantNotice}</h2>
+                                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">{t.importantText}</p>
                             </div>
                         </div>
                     </div>
 
                     {/* Section 1 */}
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         <div className="flex items-center gap-2">
-                            <FileText className="w-5 h-5 text-blue-400" />
-                            <h3 className="text-lg font-semibold text-blue-400">{t.section1Title}</h3>
+                            <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 flex-shrink-0" />
+                            <h3 className="text-base sm:text-lg font-semibold text-blue-400">{t.section1Title}</h3>
                         </div>
-                        <div className="pl-7 space-y-2 text-zinc-300">
-                            <p className="leading-relaxed">{t.section1Text1}</p>
-                            <p className="leading-relaxed">{t.section1Text2}</p>
+                        <div className="pl-6 sm:pl-7 space-y-1 sm:space-y-2 text-zinc-300">
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section1Text1}</p>
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section1Text2}</p>
                         </div>
                     </div>
 
                     {/* Section 2 */}
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         <div className="flex items-center gap-2">
-                            <ExternalLink className="w-5 h-5 text-purple-400" />
-                            <h3 className="text-lg font-semibold text-purple-400">{t.section2Title}</h3>
+                            <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400 flex-shrink-0" />
+                            <h3 className="text-base sm:text-lg font-semibold text-purple-400">{t.section2Title}</h3>
                         </div>
-                        <div className="pl-7 space-y-2 text-zinc-300">
-                            <p className="leading-relaxed">{t.section2Text1}</p>
-                            <p className="leading-relaxed">{t.section2Text2}</p>
+                        <div className="pl-6 sm:pl-7 space-y-1 sm:space-y-2 text-zinc-300">
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section2Text1}</p>
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section2Text2}</p>
                         </div>
                     </div>
 
                     {/* Section 3 */}
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         <div className="flex items-center gap-2">
-                            <X className="w-5 h-5 text-red-400" />
-                            <h3 className="text-lg font-semibold text-red-400">{t.section3Title}</h3>
+                            <X className="w-4 h-4 sm:w-5 sm:h-5 text-red-400 flex-shrink-0" />
+                            <h3 className="text-base sm:text-lg font-semibold text-red-400">{t.section3Title}</h3>
                         </div>
-                        <div className="pl-7 space-y-2 text-zinc-300">
-                            <p className="leading-relaxed">{t.section3Text}</p>
-                            <ul className="list-disc list-inside space-y-1 ml-4">
+                        <div className="pl-6 sm:pl-7 space-y-1 sm:space-y-2 text-zinc-300">
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section3Text}</p>
+                            <ul className="list-disc list-inside space-y-0.5 sm:space-y-1 ml-2 sm:ml-4 text-sm sm:text-base">
                                 {t.section3Items.map((item, i) => (
                                     <li key={i}>{item}</li>
                                 ))}
@@ -198,14 +200,14 @@ export default function DisclaimerPage() {
                     </div>
 
                     {/* Section 4 */}
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         <div className="flex items-center gap-2">
-                            <Shield className="w-5 h-5 text-green-400" />
-                            <h3 className="text-lg font-semibold text-green-400">{t.section4Title}</h3>
+                            <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-green-400 flex-shrink-0" />
+                            <h3 className="text-base sm:text-lg font-semibold text-green-400">{t.section4Title}</h3>
                         </div>
-                        <div className="pl-7 space-y-2 text-zinc-300">
-                            <p className="leading-relaxed">{t.section4Text}</p>
-                            <ul className="list-disc list-inside space-y-1 ml-4">
+                        <div className="pl-6 sm:pl-7 space-y-1 sm:space-y-2 text-zinc-300">
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section4Text}</p>
+                            <ul className="list-disc list-inside space-y-0.5 sm:space-y-1 ml-2 sm:ml-4 text-sm sm:text-base">
                                 {t.section4Items.map((item, i) => (
                                     <li key={i}>{item}</li>
                                 ))}
@@ -214,70 +216,70 @@ export default function DisclaimerPage() {
                     </div>
 
                     {/* Section 5 */}
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         <div className="flex items-center gap-2">
-                            <FileText className="w-5 h-5 text-yellow-400" />
-                            <h3 className="text-lg font-semibold text-yellow-400">{t.section5Title}</h3>
+                            <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400 flex-shrink-0" />
+                            <h3 className="text-base sm:text-lg font-semibold text-yellow-400">{t.section5Title}</h3>
                         </div>
-                        <div className="pl-7 space-y-2 text-zinc-300">
-                            <p className="leading-relaxed">{t.section5Text1}</p>
-                            <p className="leading-relaxed">{t.section5Text2}</p>
+                        <div className="pl-6 sm:pl-7 space-y-1 sm:space-y-2 text-zinc-300">
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section5Text1}</p>
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section5Text2}</p>
                         </div>
                     </div>
 
                     {/* Section 6 */}
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         <div className="flex items-center gap-2">
-                            <AlertTriangle className="w-5 h-5 text-orange-400" />
-                            <h3 className="text-lg font-semibold text-orange-400">{t.section6Title}</h3>
+                            <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-orange-400 flex-shrink-0" />
+                            <h3 className="text-base sm:text-lg font-semibold text-orange-400">{t.section6Title}</h3>
                         </div>
-                        <div className="pl-7 space-y-2 text-zinc-300">
-                            <p className="leading-relaxed">{t.section6Text}</p>
+                        <div className="pl-6 sm:pl-7 space-y-1 sm:space-y-2 text-zinc-300">
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section6Text}</p>
                         </div>
                     </div>
 
                     {/* Section 7 */}
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                         <div className="flex items-center gap-2">
-                            <Shield className="w-5 h-5 text-cyan-400" />
-                            <h3 className="text-lg font-semibold text-cyan-400">{t.section7Title}</h3>
+                            <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400 flex-shrink-0" />
+                            <h3 className="text-base sm:text-lg font-semibold text-cyan-400">{t.section7Title}</h3>
                         </div>
-                        <div className="pl-7 space-y-2 text-zinc-300">
-                            <p className="leading-relaxed">{t.section7Text}</p>
+                        <div className="pl-6 sm:pl-7 space-y-1 sm:space-y-2 text-zinc-300">
+                            <p className="text-sm sm:text-base leading-relaxed">{t.section7Text}</p>
                         </div>
                     </div>
 
                     {/* Final Notice */}
-                    <div className="bg-zinc-800 border border-zinc-700 rounded-lg p-4 mt-6">
-                        <p className="text-sm text-zinc-400 leading-relaxed">{t.finalNotice}</p>
+                    <div className="bg-zinc-800 border border-zinc-700 rounded-lg p-3 sm:p-4 mt-4 sm:mt-6">
+                        <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{t.finalNotice}</p>
                     </div>
                 </div>
 
                 {/* Footer */}
-                <div className="border-t border-zinc-800 p-6 bg-zinc-900/50">
-                    <div className="flex items-start gap-3 mb-4">
+                <div className="border-t border-zinc-800 p-4 sm:p-6 bg-zinc-900/50 flex-shrink-0">
+                    <div className="flex items-start gap-3 mb-3 sm:mb-4">
                         <input
                             type="checkbox"
                             id="accept"
                             checked={accepted}
                             onChange={(e) => setAccepted(e.target.checked)}
-                            className="mt-1 w-5 h-5 rounded border-zinc-600 bg-zinc-800 text-blue-600 focus:ring-2 focus:ring-blue-600"
+                            className="mt-0.5 sm:mt-1 w-4 h-4 sm:w-5 sm:h-5 rounded border-zinc-600 bg-zinc-800 text-blue-600 focus:ring-2 focus:ring-blue-600 flex-shrink-0"
                         />
-                        <label htmlFor="accept" className="text-sm text-zinc-300 cursor-pointer">
+                        <label htmlFor="accept" className="text-xs sm:text-sm text-zinc-300 cursor-pointer leading-tight sm:leading-normal">
                             {t.checkboxText}
                         </label>
                     </div>
-                    <div className="flex gap-3">
+                    <div className="flex flex-col xs:flex-row gap-2 sm:gap-3">
                         <button
                             onClick={handleAccept}
                             disabled={!accepted}
-                            className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white font-medium py-3 px-6 rounded-lg transition-colors"
+                            className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white font-medium py-2 sm:py-3 px-4 sm:px-6 rounded-lg transition-colors text-sm sm:text-base"
                         >
                             {t.acceptButton}
                         </button>
                         <button
                             onClick={() => window.location.href = "about:blank"}
-                            className="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium rounded-lg transition-colors"
+                            className="px-4 sm:px-6 py-2 sm:py-3 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium rounded-lg transition-colors text-sm sm:text-base"
                         >
                             {t.declineButton}
                         </button>
