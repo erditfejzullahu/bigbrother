@@ -26,26 +26,23 @@ transcode_stream() {
         if [ "$is_interlaced" = "true" ]; then
             # Re-encode with deinterlacing and watermark - FIXED BUFFERING ISSUES
             ffmpeg -i "$stream_url" \
-                -vf "yadif, \
-                     drawtext=text='shikobigbrother.com':fontcolor=white@0.5:fontsize=40:x=(w-text_w)/2:y=(h-text_h)/2:box=0, \
-                     drawtext=text='shikobigbrother.com':fontcolor=white:fontsize=20:x=(w-text_w)/2:y=h-th-10:box=1:boxcolor=black@0.8:boxborderw=5" \
+                -vf "yadif=0:-1:0,format=yuv420p" \
                 -c:v libx264 \
                 -preset fast \
                 -tune zerolatency \
                 -crf 23 \
+                -maxrate 2000k \
+                -bufsize 4000k \
+                -g 50 \
+                -keyint_min 25 \
                 -c:a aac \
                 -b:a 128k \
+                -ac 2 \
                 -f hls \
-                -hls_time 2 \
-                -hls_list_size 3 \
-                -hls_flags delete_segments+append_list+independent_segments \
+                -hls_time 4 \
+                -hls_list_size 6 \
+                -hls_flags delete_segments+append_list \
                 -hls_segment_filename "$output_path/segment_%03d.ts" \
-                -hls_playlist_type event \
-                -avoid_negative_ts make_zero \
-                -flush_packets 1 \
-                -fflags +genpts+nobuffer \
-                -flags low_delay \
-                -strict experimental \
                 "$output_path/playlist.m3u8" \
                 2>&1 | while read line; do
                     echo "[$channel_id] $line"
