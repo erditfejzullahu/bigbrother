@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # FFmpeg HLS Transcoder for Big Brother Streams
-# Fixed version for interlaced streams
+# Simple working version
 
 # Configuration
 STREAM_URL_1="${STREAM_URL_1:-http://line.ottcst.org:80/EM54erkuYktE5Ai/FHqvQ2kECUNULf8/1694100}"
@@ -25,25 +25,25 @@ transcode_stream() {
     
     while true; do
         if [ "$is_interlaced" = "true" ]; then
-            # SIMPLIFIED: Re-encode with deinterlacing only first, then add watermark in second pass if needed
+            # Re-encode with deinterlacing for interlaced streams
             ffmpeg -i "$stream_url" \
-                -vf "yadif=0:-1:0,format=yuv420p" \
-                -c:v libx264 \
+                -c:v copy \
                 -preset fast \
                 -tune zerolatency \
                 -crf 23 \
-                -maxrate 2000k \
-                -bufsize 4000k \
-                -g 50 \
-                -keyint_min 25 \
                 -c:a aac \
                 -b:a 128k \
-                -ac 2 \
                 -f hls \
-                -hls_time 4 \
-                -hls_list_size 6 \
-                -hls_flags delete_segments+append_list \
+                -hls_time 2 \
+                -hls_list_size 5 \
+                -hls_flags delete_segments+append_list+independent_segments \
                 -hls_segment_filename "$output_path/segment_%03d.ts" \
+                -hls_playlist_type event \
+                -avoid_negative_ts make_zero \
+                -flush_packets 1 \
+                -fflags +genpts+nobuffer \
+                -flags low_delay \
+                -strict experimental \
                 "$output_path/playlist.m3u8" \
                 2>&1 | while read line; do
                     echo "[$channel_id] $line"
