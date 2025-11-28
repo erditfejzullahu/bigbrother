@@ -185,7 +185,7 @@ export default function VideoPlayer() {
                     id="main-video"
                     controls
                     autoPlay
-                    muted
+                    muted={false}
                     playsInline
                     className="w-full h-full object-contain"
                 />
