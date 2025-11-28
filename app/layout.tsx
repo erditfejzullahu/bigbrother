@@ -200,6 +200,20 @@ export default function RootLayout({
           src="https://the.gatekeeperconsent.com/cmp.min.js"
           data-cfasync="false"
         />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-62T7SSKHFD"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-62T7SSKHFD');
+            `,
+          }}
+        />
       </head>
       <body className={montserrat.className}>
         {/* Non-critical scripts */}
