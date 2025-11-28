@@ -9,7 +9,7 @@ STREAM_URL_2="${STREAM_URL_2:-https://cdn-1.bbvipal4.xyz/memfs/a4d30f2c-7f6d-495
 STREAM_URL_3="${STREAM_URL_3:-http://line.ottcst.org:80/Y1CgTEmXgkVvkLV/CECNELF3HP/1694099}"
 STREAM_URL_4="${STREAM_URL_4:-https://cdn-2.bbvipal4.xyz/memfs/48739929-5c6a-4c07-af36-b29b44ecfbc2.m3u8}"
 
-OUTPUT_DIR="/public/streams"
+OUTPUT_DIR="./public/streams"
 mkdir -p "$OUTPUT_DIR"
 
 # Function to transcode a stream
@@ -28,7 +28,6 @@ transcode_stream() {
             # Re-encode with deinterlacing for interlaced streams
             ffmpeg -i "$stream_url" \
                 -c:v copy \
-                -preset fast \
                 -tune zerolatency \
                 -crf 23 \
                 -c:a aac \
