@@ -26,30 +26,24 @@ transcode_stream() {
         if [ "$is_interlaced" = "true" ]; then
             # Re-encode with deinterlacing and watermark - FIXED BUFFERING ISSUES
             ffmpeg -re -i "$stream_url" \
-                -vf "yadif=0:-1:0" \
-                -c:v libx264 \
-                -preset ultrafast \
-                -tune zerolatency \
-                -crf 28 \
-                -maxrate 1500k \
-                -bufsize 3000k \
-                -g 60 \
-                -keyint_min 30 \
-                -r 30 \
-                -c:a aac \
-                -b:a 96k \
-                -ac 2 \
-                -f hls \
-                -hls_time 2 \
-                -hls_list_size 4 \
-                -hls_flags delete_segments+append_list+independent_segments \
-                -hls_segment_filename "$output_path/segment_%03d.ts" \
-                -fflags +genpts \
-                -flags low_delay \
-                "$output_path/playlist.m3u8" \
-                2>&1 | while read line; do
-                    echo "[$channel_id] $line"
-                done
+            -vf "yadif=0:-1:0, \
+                drawtext=text='www.shikobigbrother.com':fontcolor=white@0.4:fontsize=60:x=(w-text_w)/2:y=(h-text_h)/2:box=0, \
+                drawtext=text='www.shikobigbrother.com':fontcolor=white:fontsize=24:x=(w-text_w)/2:y=h-th-20:box=1:boxcolor=black@0.7:boxborderw=10:borderw=2:bordercolor=white@0.3" \
+            -c:v libx264 \
+            -preset ultrafast \
+            -tune zerolatency \
+            -crf 30 \
+            -r 25 \
+            -g 50 \
+            -c:a aac \
+            -b:a 64k \
+            -ac 1 \
+            -f hls \
+            -hls_time 2 \
+            -hls_list_size 3 \
+            -hls_flags delete_segments+append_list \
+            -hls_segment_filename "$output_path/segment_%03d.ts" \
+            "$output_path/playlist.m3u8"
         else
             # Copy video for progressive streams
             ffmpeg -i "$stream_url" \
