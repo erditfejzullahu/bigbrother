@@ -12,6 +12,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@next/third-parties": "^16.0.5",
     "@prisma/client": "^5.22.0",
     "@types/multer": "^2.0.0",
     "bcrypt": "^6.0.0",
