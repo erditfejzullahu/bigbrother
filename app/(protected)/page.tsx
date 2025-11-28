@@ -5,6 +5,7 @@ import DonateButton from "@/components/DonateButton";
 import { getDayOfSeason } from "@/lib/utils";
 import Link from "next/link";
 import { Metadata } from "next";
+import PWAPrompt from "@/components/PWAPrompt";
 
 export const metadata: Metadata = {
   title: "Live Stream - Big Brother VIP Kosova & Albania",
@@ -40,7 +41,7 @@ export default function Home() {
 
         {/* Main Content - Responsive */}
         <div className="flex-1 overflow-y-auto flex flex-col">
-          <div className="w-full bg-black aspect-video lg:aspect-auto lg:h-full">
+          <div className="w-full flex-1 bg-black">
             <VideoPlayer />
           </div>
           <div className="border-t border-zinc-800">
@@ -51,6 +52,8 @@ export default function Home() {
 
       {/* Chat - Hidden on mobile by default, toggleable */}
       <ChatWithToggle />
+
+      <PWAPrompt />
     </div>
   );
 }
