@@ -7,10 +7,10 @@ import Link from "next/link";
 import { Metadata } from "next";
 import PWAPrompt from "@/components/PWAPrompt";
 
-export const metadata: Metadata = {
-  title: "Live Stream - Big Brother VIP Kosova & Albania",
-  description: "Watch Big Brother VIP live 24/7. Vote for your favorite contestants and join the chat.",
-};
+// export const metadata: Metadata = {
+//   title: "Live Stream - Big Brother VIP Kosova & Albania",
+//   description: "Watch Big Brother VIP live 24/7. Vote for your favorite contestants and join the chat.",
+// };
 
 export default function Home() {
   return (

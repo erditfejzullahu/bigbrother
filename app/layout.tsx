@@ -201,7 +201,7 @@ export default function RootLayout({
           src="https://the.gatekeeperconsent.com/cmp.min.js"
           data-cfasync="false"
         />
-        {/* <GoogleTagManager gtmId="G-62T7SSKHFD" /> */}
+        <GoogleTagManager gtmId="G-62T7SSKHFD" />
       </head>
       <body className={montserrat.className}>
         {/* Non-critical scripts */}
@@ -224,7 +224,7 @@ export default function RootLayout({
         <DialogProvider>
           {children}
         </DialogProvider>
-        {/* <GoogleAnalytics gaId="G-62T7SSKHFD" /> */}
+        <GoogleAnalytics gaId="G-62T7SSKHFD" />
       </body>
     </html>
   );
