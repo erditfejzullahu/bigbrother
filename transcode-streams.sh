@@ -1,7 +1,6 @@
 #!/bin/bash
 
-# FFmpeg HLS Transcoder for Big Brother Streams
-# Simple working version
+# FFmpeg HLS Transcoder - Fixed buffering issues
 
 # Configuration
 STREAM_URL_1="${STREAM_URL_1:-http://line.ottcst.org:80/EM54erkuYktE5Ai/FHqvQ2kECUNULf8/1694100}"
@@ -25,16 +24,20 @@ transcode_stream() {
     
     while true; do
         if [ "$is_interlaced" = "true" ]; then
-            # Re-encode with deinterlacing for interlaced streams
+            # Re-encode with deinterlacing and watermark - FIXED BUFFERING ISSUES
             ffmpeg -i "$stream_url" \
-                -c:v copy \
+                -vf "yadif, \
+                     drawtext=text='shikobigbrother.com':fontcolor=white@0.5:fontsize=40:x=(w-text_w)/2:y=(h-text_h)/2:box=0, \
+                     drawtext=text='shikobigbrother.com':fontcolor=white:fontsize=20:x=(w-text_w)/2:y=h-th-10:box=1:boxcolor=black@0.8:boxborderw=5" \
+                -c:v libx264 \
+                -preset fast \
                 -tune zerolatency \
                 -crf 23 \
                 -c:a aac \
                 -b:a 128k \
                 -f hls \
                 -hls_time 2 \
-                -hls_list_size 5 \
+                -hls_list_size 3 \
                 -hls_flags delete_segments+append_list+independent_segments \
                 -hls_segment_filename "$output_path/segment_%03d.ts" \
                 -hls_playlist_type event \
@@ -48,7 +51,7 @@ transcode_stream() {
                     echo "[$channel_id] $line"
                 done
         else
-            # Copy video for progressive streams (no re-encoding)
+            # Copy video for progressive streams
             ffmpeg -i "$stream_url" \
                 -c:v copy \
                 -c:a aac \
@@ -64,8 +67,8 @@ transcode_stream() {
                 done
         fi
         
-        echo "[$channel_id] FFmpeg stopped, restarting in 5 seconds..."
-        sleep 5
+        echo "[$channel_id] FFmpeg stopped, restarting in 3 seconds..."
+        sleep 3
     done
 }
 
