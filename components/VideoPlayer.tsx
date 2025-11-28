@@ -161,7 +161,7 @@ export default function VideoPlayer() {
     };
 
     return (
-        <div className="flex flex-col h-full bg-zinc-950 text-zinc-100">
+        <div className="flex flex-col flex-1 bg-zinc-950 text-zinc-100">
             {/* Channel Selector - Responsive with horizontal scroll on mobile */}
             <div className="flex gap-2 p-2 sm:p-4 bg-zinc-900 border-b border-zinc-800 overflow-x-auto scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-zinc-900">
                 {channels.map((channel) => (

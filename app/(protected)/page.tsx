@@ -40,7 +40,7 @@ export default function Home() {
 
         {/* Main Content - Responsive */}
         <div className="flex-1 overflow-y-auto flex flex-col">
-          <div className="w-full bg-black">
+          <div className="w-full bg-black aspect-video lg:aspect-auto lg:h-full">
             <VideoPlayer />
           </div>
           <div className="border-t border-zinc-800">
