@@ -31,19 +31,28 @@ transcode_stream() {
                 drawtext=text='www.shikobigbrother.com':fontcolor=white:fontsize=24:x=(w-text_w)/2:y=h-th-20:box=1:boxcolor=black@0.7:boxborderw=10:borderw=2:bordercolor=white@0.3" \
             -c:v libx264 \
             -preset ultrafast \
-            -tune zerolatency \
-            -crf 30 \
-            -r 25 \
-            -g 50 \
+            -crf 23 \
+            -maxrate 3000k \
+            -bufsize 6000k \
+            -g 60 \
+            -keyint_min 60 \
+            -r 30 \
             -c:a aac \
-            -b:a 64k \
-            -ac 1 \
+            -b:a 128k \
+            -ac 2 \
+            -ar 44100 \
             -f hls \
-            -hls_time 2 \
-            -hls_list_size 3 \
-            -hls_flags delete_segments+append_list \
+            -hls_time 6 \
+            -hls_list_size 10 \
+            -hls_flags delete_segments+append_list+independent_segments \
             -hls_segment_filename "$output_path/segment_%03d.ts" \
-            "$output_path/playlist.m3u8"
+            -fflags +genpts+discardcorrupt \
+            -flags low_delay \
+            -avoid_negative_ts make_zero \
+            "$output_path/playlist.m3u8" \
+            2>&1 | while read line; do
+                echo "[$channel_id] $line"
+            done
         else
             # Copy video for progressive streams
             ffmpeg -i "$stream_url" \
@@ -51,9 +60,9 @@ transcode_stream() {
                 -c:a aac \
                 -b:a 128k \
                 -f hls \
-                -hls_time 2 \
-                -hls_list_size 5 \
-                -hls_flags delete_segments+append_list \
+                -hls_time 6 \
+                -hls_list_size 10 \
+                -hls_flags delete_segments+append_list+independent_segments \
                 -hls_segment_filename "$output_path/segment_%03d.ts" \
                 "$output_path/playlist.m3u8" \
                 2>&1 | while read line; do
