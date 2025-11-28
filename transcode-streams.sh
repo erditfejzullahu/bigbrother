@@ -1,6 +1,7 @@
 #!/bin/bash
 
-# FFmpeg HLS Transcoder - Fixed buffering issues
+# FFmpeg HLS Transcoder for Big Brother Streams
+# Simple working version
 
 # Configuration
 STREAM_URL_1="${STREAM_URL_1:-http://line.ottcst.org:80/EM54erkuYktE5Ai/FHqvQ2kECUNULf8/1694100}"
@@ -8,7 +9,7 @@ STREAM_URL_2="${STREAM_URL_2:-https://cdn-1.bbvipal4.xyz/memfs/a4d30f2c-7f6d-495
 STREAM_URL_3="${STREAM_URL_3:-http://line.ottcst.org:80/Y1CgTEmXgkVvkLV/CECNELF3HP/1694099}"
 STREAM_URL_4="${STREAM_URL_4:-https://cdn-2.bbvipal4.xyz/memfs/48739929-5c6a-4c07-af36-b29b44ecfbc2.m3u8}"
 
-OUTPUT_DIR="./public/streams"
+OUTPUT_DIR="/public/streams"
 mkdir -p "$OUTPUT_DIR"
 
 # Function to transcode a stream
@@ -24,7 +25,7 @@ transcode_stream() {
     
     while true; do
         if [ "$is_interlaced" = "true" ]; then
-            # Re-encode with deinterlacing and watermark - FIXED BUFFERING ISSUES
+            # Re-encode with deinterlacing for interlaced streams
             ffmpeg -i "$stream_url" \
                 -vf "yadif, \
                      drawtext=text='shikobigbrother.com':fontcolor=white@0.5:fontsize=56:x=(w-text_w)/2:y=(h-text_h)/2:box=0, \
@@ -37,8 +38,23 @@ transcode_stream() {
                 -b:a 128k \
                 -f hls \
                 -hls_time 2 \
-                -hls_list_size 3 \
+                -hls_list_size 5 \
                 -hls_flags delete_segments+append_list+independent_segments \
+                -hls_segment_filename "$output_path/segment_%03d.ts" \
+                "$output_path/playlist.m3u8" \
+                2>&1 | while read line; do
+                    echo "[$channel_id] $line"
+                done
+        else
+            # Copy video for progressive streams (no re-encoding)
+            ffmpeg -i "$stream_url" \
+                -c:v copy \
+                -c:a aac \
+                -b:a 128k \
+                -f hls \
+                -hls_time 2 \
+                -hls_list_size 5 \
+                -hls_flags delete_segments+append_list \
                 -hls_segment_filename "$output_path/segment_%03d.ts" \
                 -hls_playlist_type event \
                 -avoid_negative_ts make_zero \
@@ -50,25 +66,10 @@ transcode_stream() {
                 2>&1 | while read line; do
                     echo "[$channel_id] $line"
                 done
-        else
-            # Copy video for progressive streams
-            ffmpeg -i "$stream_url" \
-                -c:v copy \
-                -c:a aac \
-                -b:a 128k \
-                -f hls \
-                -hls_time 2 \
-                -hls_list_size 5 \
-                -hls_flags delete_segments+append_list \
-                -hls_segment_filename "$output_path/segment_%03d.ts" \
-                "$output_path/playlist.m3u8" \
-                2>&1 | while read line; do
-                    echo "[$channel_id] $line"
-                done
         fi
         
-        echo "[$channel_id] FFmpeg stopped, restarting in 3 seconds..."
-        sleep 3
+        echo "[$channel_id] FFmpeg stopped, restarting in 5 seconds..."
+        sleep 5
     done
 }
 
