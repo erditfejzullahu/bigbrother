@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Download, Smartphone, Monitor, Apple, Chrome } from "lucide-react";
+import AdContainer from "@/components/AdContainer";
 
 export default function WarpGuide() {
     const [activePlatform, setActivePlatform] = useState<string>("windows");
@@ -37,6 +38,7 @@ export default function WarpGuide() {
             </header>
 
             <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+                <AdContainer className="mb-8" />
                 {/* Warning Banner */}
                 <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 sm:p-6 mb-8">
                     <div className="flex gap-3">

@@ -13,17 +13,17 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: {
-    default: "Big Brother VIP Kosova & Albania - Live Stream",
+    default: "Big Brother VIP Kosovë & Shqipëri - Transmetim Live",
     template: "%s | Big Brother VIP Live"
   },
-  description: "Watch Big Brother VIP Kosova and Albania live streaming 24/7. Follow your favorite VIP contestants in real-time with uninterrupted coverage of the most popular reality show.",
+  description: "Shikoni transmetimin live të Big Brother VIP Kosovë dhe Shqipëri 24/7. Ndiqni kontestantët tuaj të preferuar VIP në kohë reale me mbulim të pandërprerë të programit më popullor realitet.",
   keywords: [
     "Big Brother VIP",
-    "Big Brother Kosova",
-    "Big Brother Albania",
-    "live stream",
-    "reality show",
-    "VIP contestants",
+    "Big Brother Kosovë",
+    "Big Brother Shqipëri",
+    "transmetim live",
+    "program realitet",
+    "kontestantë VIP",
     "Big Brother live",
     "Big Brother 24/7"
   ].join(", "),
@@ -69,17 +69,17 @@ export const metadata: Metadata = {
 
   // Open Graph for social media
   openGraph: {
-    title: "Big Brother VIP Kosova & Albania - Live Stream",
-    description: "Watch Big Brother VIP Kosova and Albania live streaming 24/7. Follow your favorite VIP contestants in real-time.",
+    title: "Big Brother VIP Kosovë & Shqipëri - Transmetim Live",
+    description: "Shikoni transmetimin live të Big Brother VIP Kosovë dhe Shqipëri 24/7. Ndiqni kontestantët tuaj të preferuar VIP në kohë reale.",
     type: "website",
-    locale: "en_US",
+    locale: "sq_AL",
     siteName: "Big Brother VIP Live",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Big Brother VIP Live Stream",
+        alt: "Big Brother VIP Transmetim Live",
       },
     ],
   },
@@ -87,8 +87,8 @@ export const metadata: Metadata = {
   // Twitter Card
   twitter: {
     card: "summary_large_image",
-    title: "Big Brother VIP Kosova & Albania - Live Stream",
-    description: "Watch Big Brother VIP Kosova and Albania live streaming 24/7",
+    title: "Big Brother VIP Kosovë & Shqipëri - Transmetim Live",
+    description: "Shikoni transmetimin live të Big Brother VIP Kosovë dhe Shqipëri 24/7",
     images: ["/og-image.png"],
   },
 
@@ -115,74 +115,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Albanian metadata (you can use this for Albanian language pages)
-export const albanianMetadata: Metadata = {
-  title: {
-    default: "Big Brother VIP Kosovë & Shqipëri - Transmetim Live",
-    template: "%s | Big Brother VIP Live"
-  },
-  description: "Shikoni transmetimin live të Big Brother VIP Kosovë dhe Shqipëri 24/7. Ndjekni kontestantët tuaj të preferuar VIP në kohë reale me mbulim të pandërprerë të programit më të njohur realitet.",
-  keywords: [
-    "Big Brother VIP",
-    "Big Brother Kosovë",
-    "Big Brother Shqipëri",
-    "transmetim live",
-    "program realitet",
-    "kontestantë VIP",
-    "Big Brother live",
-    "Big Brother 24/7"
-  ].join(", "),
-
-  // Same icons for both languages
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: [
-      { url: "/apple-touch-icon.png" },
-    ],
-    other: [
-      {
-        rel: "icon",
-        url: "/android-chrome-192x192.png",
-        sizes: "192x192",
-        type: "image/png",
-      },
-      {
-        rel: "icon",
-        url: "/android-chrome-512x512.png",
-        sizes: "512x512",
-        type: "image/png",
-      },
-    ],
-  },
-
-  manifest: "/site.webmanifest",
-  themeColor: "#000000",
-  appleWebApp: {
-    capable: true,
-    title: "Big Brother VIP Live",
-    statusBarStyle: "black-translucent",
-  },
-
-  openGraph: {
-    title: "Big Brother VIP Kosovë & Shqipëri - Transmetim Live",
-    description: "Shikoni transmetimin live të Big Brother VIP Kosovë dhe Shqipëri 24/7. Ndjekni kontestantët tuaj të preferuar VIP në kohë reale.",
-    type: "website",
-    locale: "sq_AL",
-    siteName: "Big Brother VIP Live",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Big Brother VIP Transmetim Live",
-      },
-    ],
-  },
-};
 
 export default function RootLayout({
   children,
@@ -202,29 +134,19 @@ export default function RootLayout({
           data-cfasync="false"
         />
         <GoogleTagManager gtmId="G-62T7SSKHFD" />
+        <Script
+          type="text/javascript"
+          src="//jadeinvitelawsuit.com/52/36/56/523656b03c389bed2cf1f1802bf8e465.js"
+        />
       </head>
       <body className={montserrat.className}>
-        {/* Non-critical scripts */}
-        <Script
-          src="//www.ezojs.com/ezoic/sa.min.js"
-          strategy="afterInteractive"
-          async
-        />
-        <Script
-          id="ezoic-standalone"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.ezstandalone = window.ezstandalone || {};
-              ezstandalone.cmd = ezstandalone.cmd || [];
-            `,
-          }}
-        />
 
         <DialogProvider>
           {children}
         </DialogProvider>
         <GoogleAnalytics gaId="G-62T7SSKHFD" />
+
+        <Script type="text/javascript" src="//pl28147988.effectivegatecpm.com/34/8e/d3/348ed303a7ffa9c6b37e4d590f6fd6b6.js" />
       </body>
     </html>
   );

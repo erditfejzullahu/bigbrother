@@ -7,10 +7,10 @@ import Link from "next/link";
 import { Metadata } from "next";
 import PWAPrompt from "@/components/PWAPrompt";
 
-// export const metadata: Metadata = {
-//   title: "Live Stream - Big Brother VIP Kosova & Albania",
-//   description: "Watch Big Brother VIP live 24/7. Vote for your favorite contestants and join the chat.",
-// };
+export const metadata: Metadata = {
+  title: "Transmetim Live - Big Brother VIP Kosovë & Shqipëri",
+  description: "Shikoni Big Brother VIP live 24/7. Votoni për konkurrentët tuaj të preferuar dhe bashkohuni në bisedë.",
+};
 
 export default function Home() {
   return (
@@ -26,15 +26,15 @@ export default function Home() {
             <Link
               href="/warp"
               className="px-2 py-1 sm:px-3 sm:py-1.5 bg-amber-600 hover:bg-amber-700 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap flex items-center gap-1"
-              title="Access guide if site is blocked"
+              title="Udhëzues për hyrje nëse faqja është e bllokuar"
             >
               <span className="hidden sm:inline">🔒</span>
-              <span className="max-[405px]:hidden">Site Blocked?</span>
+              <span className="max-[405px]:hidden">Faqja e Bllokuar?</span>
               <span className="hidden max-[405px]:inline">🔒?</span>
             </Link>
             <DonateButton className="text-xs sm:text-sm" />
             <div className="text-xs sm:text-sm text-zinc-400 hidden xs:block">
-              Day {getDayOfSeason()}
+              Dita {getDayOfSeason()}
             </div>
           </div>
         </header>

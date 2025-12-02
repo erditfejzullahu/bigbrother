@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { X, AlertTriangle, Shield, ExternalLink, FileText, Languages } from "lucide-react";
 
+import AdContainer from "@/components/AdContainer";
+
 export default function DisclaimerPage() {
     const [accepted, setAccepted] = useState(false);
-    const [language, setLanguage] = useState<"en" | "sq">("en"); // Default to Albanian
+    const [language, setLanguage] = useState<"en" | "sq">("sq"); // Default to Albanian
     const router = useRouter();
+    // Removed adRef and its useEffect as AdContainer will handle ads
 
     const handleAccept = () => {
         if (accepted) {
@@ -148,6 +151,7 @@ export default function DisclaimerPage() {
 
                 {/* Content */}
                 <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
+                    <AdContainer className="my-4" />
                     {/* Important Notice */}
                     <div className="bg-red-950/30 border border-red-900/50 rounded-lg p-3 sm:p-4">
                         <div className="flex items-start gap-2 sm:gap-3">

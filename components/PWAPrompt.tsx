@@ -82,22 +82,22 @@ export default function PWAPrompt() {
         <div className="flex-1 text-xs">
           {isIOS && (
             <div>
-              <div className="font-semibold mb-1">Install on iPhone</div>
-              <div>Tap the Share button {`(⌄ or ⤴︎)`} and select "Add to Home Screen".</div>
+              <div className="font-semibold mb-1">Instalo në iPhone</div>
+              <div>Prek butonin Share {`(⌄ ose ⇤︎)`} dhe zgjidh "Shto në Ekranin Kryesor".</div>
             </div>
           )}
 
           {!isIOS && isAndroid && (
             <div>
-              <div className="font-semibold mb-1">Install on Android</div>
-              <div>Tap the browser menu (⋮) or Share and choose "Add to Home screen".</div>
+              <div className="font-semibold mb-1">Instalo në Android</div>
+              <div>Prek menynë e shfletuesit (⋮) ose Share dhe zgjidh "Shto në ekranin kryesor".</div>
               {deferredPrompt && (
                 <div className="mt-2">
                   <button
                     onClick={handleInstall}
                     className="inline-block bg-amber-600 hover:bg-amber-700 text-zinc-900 px-2 py-1 rounded text-sm font-semibold"
                   >
-                    Install
+                    Instalo
                   </button>
                 </div>
               )}
@@ -106,17 +106,17 @@ export default function PWAPrompt() {
 
           {!isIOS && !isAndroid && (
             <div>
-              <div className="font-semibold mb-1">Add to Home Screen</div>
-              <div>Use your browser's menu and tap "Add to Home screen" to save the app.</div>
+              <div className="font-semibold mb-1">Shto në Ekranin Kryesor</div>
+              <div>Përdor menynë e shfletuesit tënd dhe prek "Shto në ekranin kryesor" për të ruajtur aplikacionin.</div>
             </div>
           )}
 
           <div className="mt-2 flex items-center gap-2">
             <button onClick={() => hide(true)} className="text-xs text-zinc-400 hover:text-zinc-200">
-              Don't show again
+              Mos e shfaq përsëri
             </button>
             <button onClick={() => hide(false)} className="text-xs text-zinc-400 hover:text-zinc-200">
-              Dismiss
+              Mbyll
             </button>
           </div>
         </div>

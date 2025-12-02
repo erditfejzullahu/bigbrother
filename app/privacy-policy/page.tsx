@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Shield, Eye, Lock, Database, Cookie, Mail } from "lucide-react";
 import { Metadata } from "next";
-
-export const metadata: Metadata = {
-    title: "Privacy Policy - Big Brother VIP Live",
-    description: "Privacy policy for Big Brother VIP Live streaming platform. Learn how we collect, use, and protect your personal information.",
-};
+import AdContainer from "@/components/AdContainer";
 
 export default function PrivacyPolicy() {
     return (
@@ -30,6 +26,7 @@ export default function PrivacyPolicy() {
             </header>
 
             <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+                <AdContainer className="mb-8" />
                 {/* Introduction */}
                 <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-4 sm:p-6 mb-8">
                     <div className="flex gap-3">
@@ -203,118 +200,13 @@ export default function PrivacyPolicy() {
                         </div>
                     </section>
 
-                    {/* Section 8: Ezoic Services */}
-                    <section className="bg-zinc-900 rounded-lg border border-zinc-800 p-6">
-                        <div className="flex items-center gap-3 mb-4">
-                            <Cookie className="w-6 h-6 text-indigo-400" />
-                            <h2 className="text-xl font-bold">8. Ezoic Services</h2>
-                        </div>
-                        <div className="space-y-4 text-zinc-300 text-sm sm:text-base">
-                            <p>
-                                This website uses the services of Ezoic Inc. ("Ezoic"), including to manage
-                                third-party interest-based advertising. Ezoic may employ a variety of technologies
-                                on this website, including tools to serve content, display advertisements and enable
-                                advertising to visitors of this website, which may utilize first and third-party cookies.
-                            </p>
-                            <p>
-                                A cookie is a small text file sent to your device by a web server that enables the
-                                website to remember information about your browsing activity. First-party cookies are
-                                created by the site you are visiting, while third-party cookies are set by domains
-                                other than the one you're visiting. Ezoic and our partners may place third-party
-                                cookies, tags, beacons, pixels, and similar technologies to monitor interactions with
-                                advertisements and optimize ad targeting.
-                            </p>
-                            <p>
-                                Please note that disabling cookies may limit access to certain content and features
-                                on the website, and rejecting cookies does not eliminate advertisements but will
-                                result in non-personalized advertising. You can find more information about cookies
-                                and how to manage them{" "}
-                                <a
-                                    href="https://youradchoices.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-blue-400 hover:underline"
-                                >
-                                    here
-                                </a>.
-                            </p>
 
-                            <div className="bg-zinc-950 border border-zinc-700 rounded-lg p-4 mt-4">
-                                <h3 className="font-semibold text-zinc-100 mb-3">Data Collected for Personalized Ads</h3>
-                                <p className="mb-2">
-                                    The following information may be collected, used, and stored in a cookie when
-                                    serving personalized ads:
-                                </p>
-                                <ul className="list-disc list-inside ml-4 space-y-1">
-                                    <li>IP address</li>
-                                    <li>Operating system type and version</li>
-                                    <li>Device type</li>
-                                    <li>Language preferences</li>
-                                    <li>Web browser type</li>
-                                    <li>Email (in a hashed or encrypted form)</li>
-                                </ul>
-                            </div>
 
-                            <p className="mt-4">
-                                Ezoic and its partners may use this data in combination with information that has
-                                been independently collected to deliver targeted advertisements across various
-                                platforms and websites. Ezoic's partners may also gather additional data, such as
-                                unique IDs, advertising IDs, geolocation data, usage data, device information,
-                                traffic data, referral sources, and interactions between users and websites or
-                                advertisements, to create audience segments for targeted advertising across different
-                                devices, browsers, and apps.
-                            </p>
-
-                            <p>
-                                You can find more information about interest-based advertising and how to manage
-                                them{" "}
-                                <a
-                                    href="https://youradchoices.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-blue-400 hover:underline"
-                                >
-                                    here
-                                </a>.
-                            </p>
-
-                            <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 mt-4">
-                                <p className="text-sm">
-                                    <strong className="text-blue-400">Additional Resources:</strong>
-                                </p>
-                                <ul className="mt-2 space-y-1 text-sm">
-                                    <li>
-                                        • Ezoic's privacy policy:{" "}
-                                        <a
-                                            href="https://ezoic.com/privacy/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-blue-400 hover:underline"
-                                        >
-                                            ezoic.com/privacy
-                                        </a>
-                                    </li>
-                                    <li>
-                                        • Ezoic's advertising partners:{" "}
-                                        <a
-                                            href="https://www.ezoic.com/privacy-policy/advertising-partners/"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="text-blue-400 hover:underline"
-                                        >
-                                            ezoic.com/privacy-policy/advertising-partners
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* Section 9: Changes to Privacy Policy */}
+                    {/* Section 8: Changes to Privacy Policy */}
                     <section className="bg-zinc-900 rounded-lg border border-zinc-800 p-6">
                         <div className="flex items-center gap-3 mb-4">
                             <Mail className="w-6 h-6 text-blue-400" />
-                            <h2 className="text-xl font-bold">9. Changes to This Policy</h2>
+                            <h2 className="text-xl font-bold">8. Changes to This Policy</h2>
                         </div>
                         <div className="space-y-3 text-zinc-300 text-sm sm:text-base">
                             <p>
@@ -325,11 +217,11 @@ export default function PrivacyPolicy() {
                         </div>
                     </section>
 
-                    {/* Section 10: Contact Us */}
+                    {/* Section 9: Contact Us */}
                     <section className="bg-zinc-900 rounded-lg border border-zinc-800 p-6">
                         <div className="flex items-center gap-3 mb-4">
                             <Mail className="w-6 h-6 text-green-400" />
-                            <h2 className="text-xl font-bold">10. Contact Information</h2>
+                            <h2 className="text-xl font-bold">9. Contact Information</h2>
                         </div>
                         <div className="space-y-3 text-zinc-300 text-sm sm:text-base">
                             <p>
@@ -358,7 +250,7 @@ export default function PrivacyPolicy() {
                     </Link>
                 </div>
 
-                <span id="ezoic-privacy-policy-embed"></span>
+
             </div>
         </div>
     );

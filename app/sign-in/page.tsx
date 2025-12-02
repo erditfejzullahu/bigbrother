@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Check, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import AdContainer from "@/components/AdContainer";
 
 
 const passwordRequirements = [
@@ -88,7 +89,8 @@ export default function SignIn() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-100 p-4">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-950 text-zinc-100 p-4">
+            <AdContainer className="mb-8" />
             <div className="w-full max-w-md bg-zinc-900 p-8 rounded-xl border border-zinc-800 shadow-xl">
                 <div className="text-center mb-8">
                     <h1 className="text-2xl font-bold mb-2">

@@ -369,13 +369,13 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                 <>
                     <div className="p-3 sm:p-4 border-b border-zinc-800 bg-zinc-900 shrink-0">
                         <div className="flex items-center justify-between mb-2 sm:mb-3">
-                            <h2 className="text-base sm:text-lg font-black text-zinc-100 uppercase">Community ❤️</h2>
+                            <h2 className="text-base sm:text-lg font-black text-zinc-100 uppercase">Komuniteti ❤️</h2>
                             <div className="flex items-center gap-2">
                                 {session.data?.user && (
                                     <button
                                         onClick={() => setShowProfileUpload(true)}
                                         className="flex items-center gap-2 hover:bg-zinc-800 px-1.5 sm:px-2 py-1 rounded-md transition-colors"
-                                        title="Change profile picture"
+                                        title="Ndrysho foton e profilit"
                                     >
                                         <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-700 flex items-center justify-center overflow-hidden border-2 border-zinc-600">
                                             {session.data.user.image ? (
@@ -389,7 +389,7 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                                 <button
                                     onClick={() => setIsOpen(false)}
                                     className="p-1.5 sm:p-2 hover:bg-zinc-800 rounded-md text-zinc-400 hover:text-zinc-200 transition-colors"
-                                    aria-label="Close chat"
+                                    aria-label="Mbyll bisedën"
                                 >
                                     <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
                                 </button>
@@ -403,7 +403,7 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setShowProfileUpload(false)}>
                             <div className="bg-zinc-800 p-6 rounded-lg border border-zinc-700 max-w-sm w-full mx-4" onClick={(e) => e.stopPropagation()}>
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-lg font-semibold text-zinc-100">Change Profile Picture</h3>
+                                    <h3 className="text-lg font-semibold text-zinc-100">Ndrysho Foton e Profilit</h3>
                                     <button onClick={() => setShowProfileUpload(false)} className="text-zinc-400 hover:text-zinc-200">
                                         <X className="w-5 h-5" />
                                     </button>
@@ -435,18 +435,18 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                                         {uploadingProfile ? (
                                             <>
                                                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                                Uploading...
+                                                Duke ngarkuar...
                                             </>
                                         ) : (
                                             <>
                                                 <Camera className="w-4 h-4" />
-                                                Choose Image
+                                                Zgjidh Imazh
                                             </>
                                         )}
                                     </button>
 
                                     <div className="w-full border-t border-zinc-700 pt-4">
-                                        <h4 className="text-sm font-medium text-zinc-200 mb-3">Color</h4>
+                                        <h4 className="text-sm font-medium text-zinc-200 mb-3">Ngjyra</h4>
                                         <div className="grid grid-cols-5 gap-2 mb-3">
                                             {presetColors.map((color) => (
                                                 <button
@@ -469,7 +469,7 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                                                 disabled={savingColor}
                                                 className="w-12 h-10 rounded cursor-pointer disabled:opacity-50"
                                             />
-                                            <span className="text-xs text-zinc-400">Choose custom color</span>
+                                            <span className="text-xs text-zinc-400">Zgjidh ngjyrë të personalizuar</span>
                                         </div>
                                     </div>
 
@@ -489,7 +489,7 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                                     {msg.user?.image && <div
                                         className={`w-8 h-8 rounded-full mb-auto bg-zinc-700 flex items-center justify-center overflow-hidden shrink-0 ${isOwnMessage ? 'cursor-pointer hover:ring-2 hover:ring-blue-500' : ''}`}
                                         onClick={() => isOwnMessage && setShowProfileUpload(true)}
-                                        title={isOwnMessage ? "Click to change profile picture" : "Click to view profile"}
+                                        title={isOwnMessage ? "Kliko për të ndryshuar foton e profilit" : "Kliko për të parë profilin"}
                                     >
                                         {msg.user?.image ? (
                                             <img src={msg.user.image} alt={msg.user.username || "User"} className="w-full h-full object-cover" />
@@ -531,7 +531,7 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                             <button
                                 onClick={scrollToBottom}
                                 className="fixed bottom-24 right-8 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-all z-10"
-                                title="Scroll to bottom"
+                                title="Shko në fund"
                             >
                                 <ChevronDown className="w-5 h-5" />
                             </button>
@@ -597,7 +597,7 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                                         type="text"
                                         value={input}
                                         onChange={handleInputChange}
-                                        placeholder="Write a message... (use @ to mention)"
+                                        placeholder="Shkruaj një mesazh... (përdor @ për të përmendur)"
                                         className="w-full pr-[100px] bg-zinc-800 border-zinc-700 text-zinc-100 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
                                     />
                                     <input
@@ -641,12 +641,12 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                             </div>
                         ) : (
                             <div className="text-center">
-                                <p className="text-sm text-zinc-500 mb-2">Sign in to chat</p>
+                                <p className="text-sm text-zinc-500 mb-2">Kyçu për të biseduar</p>
                                 <a
                                     href="/sign-in"
                                     className="text-sm text-blue-400 hover:underline"
                                 >
-                                    Sign in
+                                    Kyçu
                                 </a>
                             </div>
                         )}
@@ -657,12 +657,12 @@ export default function Chat({ isOpen: externalIsOpen, onOpenChange }: ChatProps
                     <button
                         onClick={() => setIsOpen(true)}
                         className="p-2 hover:bg-zinc-800 rounded-md text-zinc-400 hover:text-zinc-200 transition-colors"
-                        aria-label="Open chat"
+                        aria-label="Hap bisedën"
                     >
                         <Menu className="w-6 h-6" />
                     </button>
                     <div style={{ writingMode: 'vertical-rl' }} className="text-zinc-500 font-black tracking-widest uppercase text-xs select-none">
-                        Community ❤️
+                        Komuniteti ❤️
                     </div>
                 </div>
             )}
