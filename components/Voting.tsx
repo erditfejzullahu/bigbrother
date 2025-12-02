@@ -514,8 +514,8 @@ export default function Voting() {
                         className="px-2 py-1 sm:px-3 sm:py-1.5 bg-amber-600 hover:bg-amber-700 rounded-md text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap flex items-center gap-1"
                         title="Udhëzues për hyrje nëse faqja është e bllokuar"
                     >
-                        <span className="hidden sm:inline">🔒</span>
-                        <span className="max-[405px]:hidden">Mohim</span>
+                        <span className="sm:inline">🔒</span>
+                        <span>Mohim</span>
                     </Link>
                 </div>
             </div>
