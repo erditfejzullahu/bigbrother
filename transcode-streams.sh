@@ -4,9 +4,9 @@
 
 # Configuration
 STREAM_URL_1="${STREAM_URL_1:-http://line.ottcst.org:80/EM54erkuYktE5Ai/FHqvQ2kECUNULf8/1694100}"
-STREAM_URL_2="${STREAM_URL_2:-https://cdn-1.bbvipal4.xyz/memfs/a4d30f2c-7f6d-4956-80c0-6870cba4489d_output_0.m3u8}"
+STREAM_URL_2="${STREAM_URL_2:-https://cndas342.bbvipal4.xyz/memfs/a4d30f2c-7f6d-4956-80c0-6870cba4489d_output_0.m3u8}"
 STREAM_URL_3="${STREAM_URL_3:-http://line.ottcst.org:80/Y1CgTEmXgkVvkLV/CECNELF3HP/1694099}"
-STREAM_URL_4="${STREAM_URL_4:-https://cdn-2.bbvipal4.xyz/memfs/48739929-5c6a-4c07-af36-b29b44ecfbc2.m3u8}"
+STREAM_URL_4="${STREAM_URL_4:-https://cndas342.bbvipal4.xyz/memfs/ae40b0f2-de0d-4483-9fb5-9697cbff13b6_output_0.m3u8}"
 
 OUTPUT_DIR="./public/streams"
 mkdir -p "$OUTPUT_DIR"
