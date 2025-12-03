@@ -26,6 +26,15 @@ if [ "$ENABLE_WARP" = "true" ]; then
             echo "Wireproxy started with PID $WIREPROXY_PID"
             # Give it a moment to connect
             sleep 5
+            
+            # Verify connection
+            echo "Verifying Warp connection..."
+            if curl -x socks5h://127.0.0.1:40000 -s --connect-timeout 5 https://www.cloudflare.com/cdn-cgi/trace | grep -q "warp=on"; then
+                echo "✅ Connected to Cloudflare Warp!"
+                curl -x socks5h://127.0.0.1:40000 -s https://www.cloudflare.com/cdn-cgi/trace | grep -E "ip=|warp=|loc=" | sed 's/^/   /'
+            else
+                echo "⚠️  Warning: Could not verify Warp connection, but proceeding..."
+            fi
         else
             echo "Error: wireproxy tools not found in ./tools/"
             exit 1

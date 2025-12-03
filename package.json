@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "next build",
-    "start": "NODE_ENV=production tsx server.ts & ./transcode-streams.sh",
+    "start": "NODE_ENV=production tsx server.ts & ENABLE_WARP=true ./transcode-streams.sh",
     "lint": "eslint"
   },
   "prisma": {
