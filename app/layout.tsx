@@ -134,10 +134,10 @@ export default function RootLayout({
           data-cfasync="false"
         />
         <GoogleTagManager gtmId="G-62T7SSKHFD" />
-        <Script
+        {/* <Script
           type="text/javascript"
           src="//jadeinvitelawsuit.com/52/36/56/523656b03c389bed2cf1f1802bf8e465.js"
-        />
+        /> */}
       </head>
       <body className={montserrat.className}>
 
