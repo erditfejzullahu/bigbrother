@@ -124,15 +124,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Critical scripts that need to load early */}
-        <script
-          src="https://cmp.gatekeeperconsent.com/min.js"
-          data-cfasync="false"
-        />
-        <script
-          src="https://the.gatekeeperconsent.com/cmp.min.js"
-          data-cfasync="false"
-        />
         <GoogleTagManager gtmId="G-62T7SSKHFD" />
         {/* <Script
           type="text/javascript"
@@ -146,7 +137,7 @@ export default function RootLayout({
         </DialogProvider>
         <GoogleAnalytics gaId="G-62T7SSKHFD" />
 
-        <Script type="text/javascript" src="//pl28147988.effectivegatecpm.com/34/8e/d3/348ed303a7ffa9c6b37e4d590f6fd6b6.js" />
+        <Script type="text/javascript" src="//jadeinvitelawsuit.com/34/8e/d3/348ed303a7ffa9c6b37e4d590f6fd6b6.js" />
       </body>
     </html>
   );
