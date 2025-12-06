@@ -4,6 +4,7 @@ import "./globals.css";
 import { DialogProvider } from "@/context/DialogContext";
 import Script from 'next/script'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import OtherAdScripts from "@/components/OtherAdScripts";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -132,6 +133,29 @@ export default function RootLayout({
         <meta name="monetag" content="f1ddc42edc85dcc8fb9e8ce16bbc069b"></meta>
       </head>
       <body className={montserrat.className}>
+        <Script 
+          id="groleegni-script"
+          strategy="afterInteractive"
+        >
+          {`
+            (function(s){
+              s.dataset.zone='10286459';
+              s.src='https://groleegni.net/vignette.min.js';
+            })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+          `}
+        </Script>
+
+        <Script 
+          id="gizokraijaw-script"
+          strategy="afterInteractive"
+        >
+          {`
+            (function(s){s.dataset.zone='10286530',s.src='https://gizokraijaw.net/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+          `}
+        </Script>
+
+        <script></script>
+        <OtherAdScripts />
 
         <DialogProvider>
           {children}
