@@ -1,42 +1,42 @@
-DEBUG: 2025/12/03 19:31:13 UAPI: Updating private key
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - UAPI: Created
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - UAPI: Updating endpoint
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - UAPI: Updating persistent keepalive interval
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - UAPI: Updating preshared key
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - UAPI: Adding allowedip
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 6 - started
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 3 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 3 - started
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 1 - started
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 4 - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 3 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 1 - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 1 - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 7 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 2 - started
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 2 - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 2 - started
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 8 - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 6 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 4 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 6 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 5 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 8 - started
-DEBUG: 2025/12/03 19:31:13 Routine: decryption worker 7 - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 8 - started
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 7 - started
-DEBUG: 2025/12/03 19:31:13 Routine: encryption worker 5 - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 5 - started
-DEBUG: 2025/12/03 19:31:13 Routine: TUN reader - started
-DEBUG: 2025/12/03 19:31:13 Routine: handshake worker 4 - started
-DEBUG: 2025/12/03 19:31:13 Routine: event worker - started
-DEBUG: 2025/12/03 19:31:13 Interface up requested
-DEBUG: 2025/12/03 19:31:13 UDP bind has been updated
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - Starting
-DEBUG: 2025/12/03 19:31:13 Routine: receive incoming v4 - started
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - Routine: sequential receiver - started
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - Routine: sequential sender - started
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - Sending keepalive packet
-DEBUG: 2025/12/03 19:31:13 peer(bmXO…fgyo) - Sending handshake initiation
-DEBUG: 2025/12/03 19:31:13 Interface state was Down, requested Up, now Up
-DEBUG: 2025/12/03 19:31:14 peer(bmXO…fgyo) - Received handshake response
+DEBUG: 2025/12/06 15:47:51 UAPI: Updating private key
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 8 - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 8 - started
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 3 - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 5 - started
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 1 - started
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 7 - started
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 5 - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 6 - started
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 1 - started
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 2 - started
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 6 - started
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 6 - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 7 - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 3 - started
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 7 - started
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 3 - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 1 - started
+DEBUG: 2025/12/06 15:47:51 Routine: TUN reader - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 2 - started
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 8 - started
+DEBUG: 2025/12/06 15:47:51 Routine: event worker - started
+DEBUG: 2025/12/06 15:47:51 Interface up requested
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - UAPI: Created
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - UAPI: Updating endpoint
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - UAPI: Updating persistent keepalive interval
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - UAPI: Updating preshared key
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - UAPI: Adding allowedip
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - Starting
+DEBUG: 2025/12/06 15:47:51 Routine: handshake worker 4 - started
+DEBUG: 2025/12/06 15:47:51 Routine: encryption worker 4 - started
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - Routine: sequential receiver - started
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 5 - started
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - Routine: sequential sender - started
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 4 - started
+DEBUG: 2025/12/06 15:47:51 Routine: decryption worker 2 - started
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - Sending keepalive packet
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - Sending handshake initiation
+DEBUG: 2025/12/06 15:47:51 UDP bind has been updated
+DEBUG: 2025/12/06 15:47:51 Interface state was Down, requested Up, now Up
+DEBUG: 2025/12/06 15:47:51 Routine: receive incoming v4 - started
+DEBUG: 2025/12/06 15:47:51 peer(bmXO…fgyo) - Received handshake response
