@@ -129,6 +129,7 @@ export default function RootLayout({
           type="text/javascript"
           src="//jadeinvitelawsuit.com/52/36/56/523656b03c389bed2cf1f1802bf8e465.js"
         /> */}
+        <meta name="monetag" content="f1ddc42edc85dcc8fb9e8ce16bbc069b"></meta>
       </head>
       <body className={montserrat.className}>
 
